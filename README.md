@@ -1,0 +1,33 @@
+# Amble Whiteboard (Excalidraw) add-on
+
+Optional add-on, downloaded on demand. A person draws in a workspace panel and the
+workspace's Amble agent draws on the same board through native tools. No second AI chat,
+model picker or key.
+
+- One stored board per workspace, one revision counter, one undo history shared by the panel
+  and agents. Agent edits work with the panel closed.
+- Agent tools (through `list_extensions` / `call_extension`): `get_whiteboard`,
+  `apply_whiteboard_edit`, `undo_whiteboard_edit`, `redo_whiteboard_edit`.
+- Operations: `add_elements` (rectangle, ellipse, diamond with optional label, text, arrow,
+  line), `connect` (bound arrow between two shapes), `update_elements`, `remove_elements`,
+  `set_background`, `clear`, `replace_scene` (raw `.excalidraw` JSON).
+- The panel hosts Excalidraw in a sandboxed `srcDoc` iframe (scripts only, no same-origin)
+  and talks to it by `postMessage` (`shared/bridge.ts`). Panel edits are saved 600 ms after
+  the last change as a `replace_scene`; agent edits reach the panel by polling every 2.5 s.
+
+## Develop
+
+```
+npm install            # @amble/plugin and @getpaseo/client come from the Amble tree, not npm
+npm run typecheck
+npm test
+npm run build:frame    # rebuild client/frame-html.generated.ts (about 7.5 MB)
+```
+
+## Known limits
+
+- Excalidraw's own Ctrl+Z is local to the frame; use the panel's Undo/Redo for the shared history.
+- Each saved change stores the whole scene; very large image boards (limit 8 MB of images) will feel slow.
+- Excalidraw fetches its fonts from its default CDN unless they are bundled; bundle them before release if the panel must work offline.
+- Collaboration, libraries and Mermaid import are not wired.
+- Not yet verified in a running Amble desktop app.
