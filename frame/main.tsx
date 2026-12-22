@@ -12,6 +12,7 @@ function App() {
   const [dark, setDark] = useState(false);
   // Fingerprint of the last scene the panel and the frame agree on; stops edits echoing back.
   const agreed = useRef("");
+  const first = useRef(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const fingerprint = (elements: readonly { id: string; version: number }[], background: string) =>
@@ -31,6 +32,11 @@ function App() {
         appState: { viewBackgroundColor: m.scene.background },
         captureUpdate: CaptureUpdateAction.NEVER,
       });
+      // Show the whole drawing the first time, so agent work is not left off screen.
+      if (first.current) {
+        first.current = false;
+        if (elements.length) api.current.scrollToContent(elements, { fitToViewport: true, viewportZoomFactor: 0.8 });
+      }
     };
     window.addEventListener("message", receive);
     post({ type: "ready" });

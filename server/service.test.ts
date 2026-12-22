@@ -23,10 +23,18 @@ describe("whiteboard service", () => {
     expect((arrow as Record<string, any>).startBinding.elementId).toBe("a");
     expect((s.scene.elements.find((e) => e.id === "a") as Record<string, any>).boundElements.some((b: any) => b.type === "arrow")).toBe(true);
     s = await svc.apply(scope, s.revision, op({ type: "remove_elements", ids: ["a"] }));
-    const alive = s.scene.elements.filter((e) => !e.isDeleted).map((e) => e.id);
+    const alive = s.scene.elements.map((e) => e.id);
     expect(alive).not.toContain("a");
     expect(alive).not.toContain(arrow.id);
     expect(alive).toContain("b");
+  });
+
+  it("drops deleted elements instead of storing tombstones", async () => {
+    const svc = await make();
+    let s = await svc.snapshot(scope);
+    s = await svc.apply(scope, s.revision, op({ type: "add_elements", elements: [{ id: "a", type: "rectangle", x: 0, y: 0, width: 10, height: 10 }] }));
+    s = await svc.apply(scope, s.revision, op({ type: "remove_elements", ids: ["a"] }));
+    expect(s.scene.elements).toHaveLength(0);
   });
 
   it("shares undo and redo and rejects stale revisions", async () => {

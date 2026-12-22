@@ -43,7 +43,10 @@ export function createWhiteboardService({ dataDirectory }: { dataDirectory: stri
     snapshot: (s: Scope) => serial(async () => snap(await load(s))),
     apply: (s: Scope, expected: number, op: Operation) => serial(async () => {
       const v = await load(s); check(v, expected);
-      const next = clone(v.scene); applyOperation(next, op); sceneSchema.parse(next); checkFiles(next);
+      const next = clone(v.scene); applyOperation(next, op);
+      // One writer, so deleted-element tombstones only grow the file.
+      next.elements = next.elements.filter((e) => !e.isDeleted);
+      sceneSchema.parse(next); checkFiles(next);
       v.past.push(v.scene); if (v.past.length > MAX_HISTORY) v.past.shift();
       v.scene = next; v.future = []; v.revision += 1;
       await save(s, v); return snap(v);
