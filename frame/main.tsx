@@ -21,7 +21,7 @@ function App() {
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       const m = event.data as PanelMessage;
-      if (event.source !== window.parent || !m || m.channel !== BRIDGE || m.type !== "scene" || !api.current) return;
+      if (!m || m.channel !== BRIDGE || m.type !== "scene" || !api.current) return;
       setDark(m.dark);
       const elements = restoreElements(m.scene.elements as never, null, { refreshDimensions: true, repairBindings: true });
       agreed.current = fingerprint(elements as never, m.scene.background);

@@ -1,5 +1,6 @@
 import { useWorkspace, type PluginWorkspacePanelProps } from "@amble/plugin/client";
-import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { HtmlFrame, type HtmlFrameHandle } from "@amble/plugin/client/ui";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { BRIDGE, isFrameMessage, type PanelMessage } from "../shared/bridge";
 import type { Scene, SceneSnapshot } from "../shared/scene";
@@ -24,15 +25,13 @@ export function WhiteboardPanel(props: PanelProps) {
   return <Board key={JSON.stringify([props.host.id, workspace.projectId, props.workspaceId])} {...props} projectId={workspace.projectId} />;
 }
 
-interface FrameEl { contentWindow: { postMessage(message: unknown, target: string): void } | null }
-
 function Board({ theme, layout, workspaceId, projectId }: PanelProps & { projectId: string }) {
   const c = theme.colors;
   const rpc = useWhiteboardRpc();
   const latestRpc = useRef(rpc);
   latestRpc.current = rpc;
   const scope = useMemo(() => ({ projectId, workspaceId }), [projectId, workspaceId]);
-  const frame = useRef<FrameEl | null>(null);
+  const frame = useRef<HtmlFrameHandle | null>(null);
   const ready = useRef(false);
   const snapshot = useRef<SceneSnapshot | null>(null);
   const sent = useRef(0);
@@ -48,7 +47,7 @@ function Board({ theme, layout, workspaceId, projectId }: PanelProps & { project
     if (!ready.current || sent.current === snap.revision) return;
     sent.current = snap.revision;
     const message: PanelMessage = { channel: BRIDGE, type: "scene", revision: snap.revision, scene: snap.scene, dark };
-    frame.current?.contentWindow?.postMessage(message, "*");
+    frame.current?.postMessage(message);
   }, [dark]);
 
   const run = useCallback((fn: () => Promise<SceneSnapshot>) => {
@@ -66,33 +65,32 @@ function Board({ theme, layout, workspaceId, projectId }: PanelProps & { project
     });
   }, [push, scope]);
 
+  const receive = useCallback((data: unknown) => {
+    if (!isFrameMessage(data)) return;
+    if (data.type === "ready") {
+      ready.current = true;
+      sent.current = 0;
+      void latestRpc.current.get(scope).then(push, (e) => setState((s) => ({ ...s, error: String(e).slice(0, 60) })));
+      return;
+    }
+    const scene: Scene = data.scene;
+    run(async () => {
+      const base = snapshot.current?.revision ?? (await latestRpc.current.get(scope)).revision;
+      const next = await latestRpc.current.apply({ ...scope, expectedRevision: base, operation: { type: "replace_scene", scene } });
+      // The frame already shows this drawing; do not send it back.
+      sent.current = next.revision;
+      return next;
+    });
+  }, [push, run, scope]);
+
   useEffect(() => {
-    const receive = (event: { source: unknown; data: unknown }) => {
-      if (!frame.current || event.source !== frame.current.contentWindow || !isFrameMessage(event.data)) return;
-      if (event.data.type === "ready") {
-        ready.current = true;
-        sent.current = 0;
-        void latestRpc.current.get(scope).then(push, (e) => setState((s) => ({ ...s, error: String(e).slice(0, 60) })));
-        return;
-      }
-      const scene: Scene = event.data.scene;
-      run(async () => {
-        const base = snapshot.current?.revision ?? (await latestRpc.current.get(scope)).revision;
-        const next = await latestRpc.current.apply({ ...scope, expectedRevision: base, operation: { type: "replace_scene", scene } });
-        // The frame already shows this drawing; do not send it back.
-        sent.current = next.revision;
-        return next;
-      });
-    };
-    const target = globalThis as unknown as { addEventListener(t: "message", l: typeof receive): void; removeEventListener(t: "message", l: typeof receive): void };
-    target.addEventListener("message", receive);
     // Agent edits arrive by polling; a poll never runs while this panel is saving.
     const timer = setInterval(() => {
       if (!visible || busy.current > 0 || !ready.current) return;
       void latestRpc.current.get(scope).then((s) => { if (busy.current === 0) push(s); }, () => undefined);
     }, 2_500);
-    return () => { clearInterval(timer); target.removeEventListener("message", receive); };
-  }, [push, run, scope, visible]);
+    return () => clearInterval(timer);
+  }, [push, scope, visible]);
 
   const history = (kind: "undo" | "redo") => run(async () => {
     const base = snapshot.current?.revision ?? (await latestRpc.current.get(scope)).revision;
@@ -112,14 +110,8 @@ function Board({ theme, layout, workspaceId, projectId }: PanelProps & { project
         {button("Redo", state.canRedo, () => history("redo"))}
         {state.error ? <Text accessibilityRole="alert" style={{ color: c.statusDanger, fontSize: 12 }}>{state.error}</Text> : null}
       </View>
-      {createElement("iframe", {
-        ref: frame,
-        title: "Whiteboard",
-        srcDoc: FRAME_HTML,
-        // Scripts only. No same-origin, so the drawing cannot reach the app, its storage or its session.
-        sandbox: "allow-scripts allow-downloads allow-modals allow-forms",
-        style: { border: 0, width: "100%", height: "100%", flexGrow: 1 },
-      })}
+      {/* Amble's isolated frame: a srcdoc frame would inherit the desktop app's script policy and stay blank. */}
+      <HtmlFrame ref={frame} html={FRAME_HTML} fill active={visible} onMessage={receive} onLoad={() => { ready.current = false; }} />
     </View>
   );
 }
