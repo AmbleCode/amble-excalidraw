@@ -1,8 +1,32 @@
 {
   "id": "excalidraw",
   "name": "Whiteboard",
-  "requirements": { "paseo": ">=0.11.2 <1.0.0", "lyre": ">=0.1.9 <1.0.0" },
+  "requirements": {
+    "paseo": ">=0.11.2 <1.0.0",
+    "lyre": ">=0.1.9 <1.0.0"
+  },
   "description": "Sketch diagrams and whiteboards in the workspace panel, with Amble agents drawing on the same board.",
   "icon": "assets/icon.png",
-  "category": "addon"
+  "category": "addon",
+  "demo": {
+    "title": "Sketch and diagram with your agent",
+    "summary": "The Excalidraw drawing surface in the workspace panel. The board shown was drawn by an agent through the Whiteboard tools and is shared with the panel; capture rendered in the same frame the panel uses.",
+    "recordedVersion": "0.1.0",
+    "steps": [
+      "Open Whiteboard from the Command Center.",
+      "Draw by hand, or ask an agent to add boxes, text and connected arrows.",
+      "Use the panel Undo and Redo; panel and agent edits share one history."
+    ],
+    "images": [
+      {
+        "src": "assets/demo/panel.png",
+        "alt": "Whiteboard panel showing a release pipeline diagram: boxes for Amble app, Agent, Whiteboard tools, Shared board, Export PNG and Review, joined by labelled arrows",
+        "caption": "A diagram drawn by an agent with add_elements and connect, shown in dark theme."
+      }
+    ],
+    "agentUses": [
+      "Read the board with get_whiteboard, then add shapes, text and bound arrows with apply_whiteboard_edit.",
+      "Update, remove or restyle elements, undo or redo, and replace the scene from .excalidraw JSON."
+    ]
+  }
 }

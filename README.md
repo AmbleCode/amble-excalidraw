@@ -1,5 +1,7 @@
 # Amble Whiteboard (Excalidraw) add-on
 
+![Whiteboard panel](assets/demo/panel.png)
+
 Optional add-on, downloaded on demand. A person draws in a workspace panel and the
 workspace's Amble agent draws on the same board through native tools. No second AI chat,
 model picker or key.
