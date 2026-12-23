@@ -32,4 +32,4 @@ npm run notices        # rewrite THIRD_PARTY_NOTICES.md from the built frame
 - Collaboration, libraries and Mermaid import are not wired.
 - Excalidraw's CJK font (Xiaolai) is not bundled; CJK text falls back to the system font.
 - Font licence notes (Excalifont basis, Liberation Sans removed) are in `NOTICE.md`.
-- Not yet verified in a running Amble desktop app.
+- Verified in the Amble desktop app 0.2.7 (board renders, panel Undo/Redo, agent tools). The panel needs Amble 0.2.7 or later (it uses the isolated HtmlFrame).
