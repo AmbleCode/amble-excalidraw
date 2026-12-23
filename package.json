@@ -1,6 +1,6 @@
 {
   "name": "amble-excalidraw",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Optional Excalidraw whiteboard add-on for Amble. Agents and the panel edit one shared drawing.",
   "license": "Apache-2.0",
