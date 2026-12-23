@@ -21,11 +21,17 @@ npm run notices          # rewrites THIRD_PARTY_NOTICES.md
 Regenerate both whenever the Excalidraw version or the bundle changes. The CJK font Xiaolai is
 not bundled.
 
-Open items before the add-on is made public (found while generating the list, not guessed):
+Resolved font questions:
 
-- Excalifont: the font files embed only "Copyright (c) 2024 by Excalidraw. All rights reserved."
-  and the npm package ships no font licence file. The licence must be confirmed with Excalidraw.
-- Liberation Sans: the font embeds only a pointer to "the license agreement under which you
-  accepted" it; the actual licence must be confirmed.
+- Liberation Sans is no longer bundled. The copy Excalidraw ships is version 1.05 (Ascender
+  Corporation, 2009), which is Liberation 1.x under GPLv2 with a font exception; only Liberation
+  2.x is SIL OFL 1.1. Text in that family now falls back to the system sans font.
+- Excalifont is made by the Excalidraw team and ships in the MIT-licensed `excalidraw/excalidraw`
+  repository. The font files embed only "Copyright (c) 2024 by Excalidraw. All rights reserved."
+  and no separate licence. It is redistributed on the basis of the repository licence. Excalidraw
+  publishes no separate font licence, so ask the Excalidraw team if you need written confirmation.
+
+Remaining item:
+
 - Radix UI packages and `fastdom` declare MIT in `package.json` but ship no licence file, so their
   copyright lines could not be read from the packages.

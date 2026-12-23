@@ -4,7 +4,7 @@
     "files": "7 woff2 file(s) in Excalifont/",
     "copyright": "Copyright (c) 2024 by Excalidraw. All rights reserved.",
     "licence": "The font files embed only this copyright line and no licence text. The package ships no font licence file.",
-    "note": "Licence not stated in the font or the npm package. Confirm with Excalidraw (the project's repository is MIT; upstream font licence to be verified) before the add-on is made public."
+    "note": "Excalifont is made by the Excalidraw team and ships inside the MIT-licensed excalidraw/excalidraw repository (Copyright (c) 2020 Excalidraw). The font files embed only \"Copyright (c) 2024 by Excalidraw. All rights reserved.\" with no separate licence; it is redistributed here on the basis of that repository licence, not a font-specific grant."
   },
   {
     "family": "Virgil",
@@ -47,12 +47,5 @@
     "copyright": "See the embedded MIT licence below.",
     "licence": "MIT (text embedded in the font).",
     "text": "MIT License Copyright (c) 2018 Shannon Miwa Copyright (c) 2023 Jesus Gonzalez Copyright (c) 2023 Rodrigo Batista de Moraes Copyright (c) 2024 Fini Jastrow Copyright (c) 2024 Kyle Beechly Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
-  },
-  {
-    "family": "Liberation Sans",
-    "files": "1 woff2 file(s) in Liberation/",
-    "copyright": "Digitized data `2007 Ascender Corporation. All rights reserved.",
-    "licence": "The font embeds only: \"Use of this Liberation font software is subject to the license agreement under which you accepted the Liberation font software.\"",
-    "note": "No licence text is embedded or shipped. Liberation Sans is distributed upstream under its own licence terms (the version here carries Ascender Corporation 2007 data); the exact licence must be verified before the add-on is made public."
   }
 ]

@@ -31,5 +31,5 @@ npm run notices        # rewrite THIRD_PARTY_NOTICES.md from the built frame
 - Each saved change stores the whole scene; very large image boards (limit 8 MB of images) will feel slow.
 - Collaboration, libraries and Mermaid import are not wired.
 - Excalidraw's CJK font (Xiaolai) is not bundled; CJK text falls back to the system font.
-- Open licence questions (Excalifont, Liberation) are listed in `NOTICE.md`; resolve them before the add-on is public.
+- Font licence notes (Excalifont basis, Liberation Sans removed) are in `NOTICE.md`.
 - Not yet verified in a running Amble desktop app.

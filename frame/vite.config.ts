@@ -5,13 +5,13 @@ import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
 // Excalidraw loads fonts by URL; the sandboxed frame has an opaque origin, so inline the woff2
-// files as data URIs (Excalidraw accepts "data:" font uris). Xiaolai (CJK) is not bundled.
+// files as data URIs (Excalidraw accepts "data:" font uris). Xiaolai (CJK) and Liberation (v1.x, GPL with font exception) are not bundled.
 const fontsDir = fileURLToPath(new URL("../node_modules/@excalidraw/excalidraw/dist/prod/fonts/", import.meta.url));
 const inlineFonts = () => ({
   name: "amble-inline-excalidraw-fonts",
   transform(code: string, id: string) {
     if (!id.includes("@excalidraw/excalidraw/dist/prod") || !code.includes('"./fonts/')) return null;
-    const out = code.replace(/"\.\/fonts\/((?!Xiaolai)[^"]+\.woff2)"/g, (whole, rel: string) => {
+    const out = code.replace(/"\.\/fonts\/((?!Xiaolai|Liberation)[^"]+\.woff2)"/g, (whole, rel: string) => {
       const file = fontsDir + rel;
       return existsSync(file) ? `"data:font/woff2;base64,${readFileSync(file).toString("base64")}"` : whole;
     });
