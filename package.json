@@ -4,11 +4,12 @@
   "private": true,
   "description": "Optional Excalidraw whiteboard add-on for Amble. Agents and the panel edit one shared drawing.",
   "license": "Apache-2.0",
-  "files": ["amble-plugin.json","index.client.tsx","index.server.ts","client","server","shared","!server/**/*.test.ts","!shared/**/*.test.ts","README.md","LICENSE","LICENSE-excalidraw","NOTICE.md","assets"],
+  "files": ["amble-plugin.json","index.client.tsx","index.server.ts","client","server","shared","!server/**/*.test.ts","!shared/**/*.test.ts","README.md","LICENSE","LICENSE-excalidraw","NOTICE.md","THIRD_PARTY_NOTICES.md","assets"],
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
+    "notices": "node scripts/gen-notices.mjs",
     "build:frame": "vite build --config frame/vite.config.ts && node scripts/embed-frame.mjs"
   },
   "devDependencies": {

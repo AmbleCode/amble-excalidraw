@@ -1,2 +1,3 @@
 node_modules
 .frame-build
+.frame-modules.txt
